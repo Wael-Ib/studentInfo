@@ -7,7 +7,6 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.room.Room;
 
 public class AddStudent extends AppCompatActivity {
 
@@ -28,10 +27,7 @@ public class AddStudent extends AppCompatActivity {
 
         btnSave = findViewById(R.id.btnSave);
 
-        db = Room.databaseBuilder(getApplicationContext(),
-                        AppDatabase.class, "student-db")
-                .allowMainThreadQueries()
-                .build();
+        db = AppDatabase.getInstance(this);
 
         btnSave.setOnClickListener(new View.OnClickListener() {
             @Override

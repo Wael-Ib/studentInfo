@@ -11,7 +11,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.room.Room;
 
 import java.util.List;
 
@@ -28,10 +27,7 @@ public class MainActivity extends AppCompatActivity {
 
         listView = findViewById(R.id.listStudents);
 
-        db = Room.databaseBuilder(getApplicationContext(),
-                        AppDatabase.class, "student-db")
-                .allowMainThreadQueries()
-                .build();
+        db = AppDatabase.getInstance(this);
         loadStudents();
 
 
